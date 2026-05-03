@@ -1,0 +1,70 @@
+{
+  "max_iterations": 8,
+  "max_cost_usd": 10.0,
+  "max_wall_clock_hours": 3,
+  "max_repeated_error": 5,
+  "max_no_diff_iterations": 5,
+  "allowed_branch_prefix": "claude/",
+  "allowed_branch_prefixes": ["claude/", "release/"],
+  "feature_id": "template-feature",
+  "feature": {
+    "id": "template-feature",
+    "work_dir": "work/template-feature",
+    "prd": "work/template-feature/PRD.md",
+    "handoff": "work/template-feature/HANDOFF.md",
+    "status": "work/template-feature/STATUS.md"
+  },
+  "execution_isolation": {
+    "parallel_boundary": "git_worktree"
+  },
+  "cost_tracking": {
+    "mode": "budgeted_cap",
+    "budgeted_cap_per_iteration_usd": 2.0
+  },
+  "remote_safety": {
+    "block_git_push": true,
+    "require_settings_deny": true,
+    "require_claude_hook_guard": true
+  },
+  "claude": {
+    "model": "sonnet",
+    "effort": "high",
+    "permission_mode": "auto",
+    "max_budget_usd_per_iteration": 2.0,
+    "timeout_seconds": 1800
+  },
+  "agent_write_paths": [
+    "work/template-feature/",
+    "docs/",
+    "tests/",
+    "src/"
+  ],
+  "agent_deny_paths": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "governor.json",
+    ".claude/",
+    "harness/",
+    "scripts/",
+    "state/",
+    ".git/"
+  ],
+  "orchestrator_state_paths": [
+    "state/"
+  ],
+  "ignored_generated_paths": [
+    ".pytest_cache/",
+    ".venv-harness/",
+    "*.egg-info/",
+    "__pycache__/",
+    "*/__pycache__/",
+    "*.pyc",
+    "*.pyo",
+    "*.tmp",
+    "*.log"
+  ],
+  "required_checks": [
+    ["{python}", "-m", "pytest", "tests"]
+  ],
+  "commit_on_pass": true
+}

@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-long-run-harness-template",
+  "version": "0.1.0",
+  "stable_ref": "stable",
+  "default_branch": "release/harness-template-v0.1",
+  "source": {
+    "repo": "https://github.com/BXya/Claude-Code-Long-Run-Harness",
+    "ref": "release/harness-template-v0.1",
+    "commit": "06be6e7e21ff339105a0777825e862964391d585"
+  }
+}

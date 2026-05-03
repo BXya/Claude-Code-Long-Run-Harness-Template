@@ -1,0 +1,11 @@
+.claude/settings.local.json
+.venv-harness/
+*.egg-info/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log
+state/runs/*
+!state/runs/.gitkeep
